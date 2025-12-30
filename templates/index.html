@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Calendar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="light-mode">
+    <div class="container">
+        <div class="app-layout">
+            <div class="main-content">
+                <header>
+                    <h1>Holiday Calendar</h1>
+                    <div class="controls">
+                        <select id="country-select">
+                            {% for code, name in countries %}
+                            <option value="{{ code }}" {% if code=='US' %}selected{% endif %}>{{ name }}</option>
+                            {% endfor %}
+                        </select>
+                        <div class="year-controls">
+                            <button id="prev-year">&lt;</button>
+                            <span id="current-year">2025</span>
+                            <button id="next-year">&gt;</button>
+                        </div>
+                        <button id="view-toggle" aria-label="Toggle view mode" title="Switch View">
+                            <div class="dots-grid">
+                                <span></span><span></span><span></span>
+                                <span></span><span></span><span></span>
+                            </div>
+                        </button>
+                        <button id="theme-toggle" aria-label="Toggle dark mode">
+                            <span class="icon">🌙</span>
+                        </button>
+                    </div>
+                </header>
+
+                <main id="calendar-grid">
+                    <!-- Calendar months will be generated here -->
+                </main>
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- Floating Action Button for Notes -->
+    <button id="notes-fab" title="Manage Notes">
+        <span class="icon">✏️</span>
+    </button>
+
+
+    <!-- Modal for holiday details -->
+    <div id="holiday-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-holiday-modal">&times;</span>
+            <h2 id="modal-date"></h2>
+            <p id="modal-holiday-name"></p>
+        </div>
+    </div>
+
+    <!-- Modal for adding/editing notes -->
+    <div id="note-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-note-modal">&times;</span>
+            <h2>Manage Note</h2>
+            <h3 id="note-modal-date"></h3>
+            <textarea id="note-text" placeholder="Write something important..."></textarea>
+            <div class="modal-actions">
+                <button id="save-note" class="primary-btn">Save Note</button>
+                <button id="delete-note" class="danger-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast container for notifications -->
+    <div id="toast-container"></div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
